@@ -215,7 +215,7 @@ To support daily incremental batches without full table rebuilds, `06_incrementa
 ## 5. Gold Business Analytics Views & Executive Dashboard
 
 Four SQL views in `05_gold_analytics_views` serve a published Databricks AI/BI Dashboard covering **R$13.22M** in delivered GMV (2016–2018):
-[images/executive_dashboard.png]
+![images/executive_dashboard](images/executive_dashboard.png)
 
 
 
