@@ -23,7 +23,7 @@ flowchart LR
     G --> DQ[04_data_quality_checks<br/>3 ASSERT_TRUE Gates<br/>0 Dups · 0.00 Diff · 0 Orphans]
     DQ --> AN[05_gold_analytics_views<br/>4 Executive KPI Views<br/>GMV · Categories · SLA · Retention]
 ```
-
+[images/workflow_pipeline.png]
 
 
 | Layer | Schema / Notebook | Objects | Key Responsibilities |
@@ -215,6 +215,7 @@ To support daily incremental batches without full table rebuilds, `06_incrementa
 ## 5. Gold Business Analytics Views & Executive Dashboard
 
 Four SQL views in `05_gold_analytics_views` serve a published Databricks AI/BI Dashboard covering **R$13.22M** in delivered GMV (2016–2018):
+[images/executive_dashboard.png]
 
 
 
@@ -234,7 +235,7 @@ Four SQL views in `05_gold_analytics_views` serve a published Databricks AI/BI D
 ## Project Repository Structure
 
 ```text
-olist_ecommerce_pipeline/
+olist-databricks-medallion-lakehouse/
 ├── images/
 │   ├── workflow_pipeline.png        # 5-task Databricks Serverless Workflow run
 │   └── executive_dashboard.png      # Published 4-tile Databricks AI/BI Dashboard
