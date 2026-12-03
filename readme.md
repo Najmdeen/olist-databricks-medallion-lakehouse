@@ -23,7 +23,7 @@ flowchart LR
     G --> DQ[04_data_quality_checks<br/>3 ASSERT_TRUE Gates<br/>0 Dups · 0.00 Diff · 0 Orphans]
     DQ --> AN[05_gold_analytics_views<br/>4 Executive KPI Views<br/>GMV · Categories · SLA · Retention]
 ```
-[images/workflow_pipeline.png]
+![workflow_pipeline](images/workflow_pipeline.png)
 
 
 | Layer | Schema / Notebook | Objects | Key Responsibilities |
