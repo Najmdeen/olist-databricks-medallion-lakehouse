@@ -246,3 +246,25 @@ olist_ecommerce_pipeline/
 ├── 06_incremental_scd2_merge.sql    # Incremental Delta MERGE INTO SCD Type 2 upsert demo
 └── README.md                        # Architecture, Conceptual/Logical/Physical ERDs & KPI Findings
 ```
+
+## Quickstart (Databricks Free Edition / Serverless SQL)
+
+### 1. Prerequisites
+- A Databricks workspace with **Unity Catalog** and **Serverless SQL** enabled (works on Databricks Free Edition).
+- The 9 raw CSV files from the **Brazilian E-Commerce Public Dataset by Olist** on Kaggle.
+
+### 2. Set Up Unity Catalog & Upload Raw CSVs
+1. In Databricks Catalog Explorer, create the catalog `olist_ecommerce` with schemas `bronze`, `silver`, and `gold`.
+2. Create a Unity Catalog Volume (e.g., `/Volumes/olist_ecommerce/bronze/raw_files/`) and upload all 9 Olist CSV files into it.
+
+### 3. Import the Repo & Run the Pipeline
+1. In your Databricks Workspace, add this repo via **Workspace → Create → Git folder** (`https://github.com/Najmdeen/olist-databricks-medallion-lakehouse.git`).
+2. Run the SQL notebooks sequentially (or wire them into a 5-task **Databricks Workflow** on Serverless compute):
+   - `01_bronze_ingestion.sql` — ingests all 9 raw CSVs into `olist_ecommerce.bronze`
+   - `02_silver_cleaning.sql` — casts currency/zip types, deduplicates geolocation, and merges English categories
+   - `03_gold_star_schema.sql` — builds the 5 conformed dimensions (including SCD Type 2 `dim_customer`) and 3 Liquid-Clustered fact tables
+   - `04_data_quality_checks.sql` — runs the 3 fail-loud `ASSERT_TRUE` quality gates
+   - `05_gold_analytics_views.sql` — creates the 4 executive KPI views powering the AI/BI Dashboard
+
+### 4. Test Incremental SCD Type 2 Upserts (Optional)
+Run `06_incremental_scd2_merge.sql` to execute the 2-step Delta `MERGE INTO` + `LEFT ANTI JOIN` batch upsert against `gold.dim_customer` without rebuilding the full table.
