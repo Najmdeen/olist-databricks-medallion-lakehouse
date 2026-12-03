@@ -268,3 +268,6 @@ olist_ecommerce_pipeline/
 
 ### 4. Test Incremental SCD Type 2 Upserts (Optional)
 Run `06_incremental_scd2_merge.sql` to execute the 2-step Delta `MERGE INTO` + `LEFT ANTI JOIN` batch upsert against `gold.dim_customer` without rebuilding the full table.
+
+
+*Built by [Najeemdeen Lamidi](https://github.com/Najmdeen)*
